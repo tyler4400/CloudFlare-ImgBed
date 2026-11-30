@@ -50,7 +50,7 @@ jobs:
           upstream_sync_repo: MarSeventh/CloudFlare-ImgBed
           upstream_sync_branch: main
           target_sync_branch: main
-          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
+          target_repo_token: ${{ secrets.SYNC_UPSTREAM_TOKEN }}
           test_mode: false
 
       - name: Complete breaking update notices
