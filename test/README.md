@@ -18,9 +18,15 @@ For one module, run `npx --no-install mocha test/delete.test.js`. Use `--grep` t
 
 ## What the suite covers
 
+[Restore tests](restore.test.js) check that a normal 100-file page uses one D1 write statement and that replaying identical files writes no rows. They cover chunk manifests, metadata cleanup, directory and IP counts, settings with and without the legacy prefix, large values, partial failures, quota limits and KV expiry markers.
+
+[Discord API tests](discordAPI.test.js) verify upload and message reads use the redirect mode supported by Cloudflare Workers, reject redirects at the API response check, and keep configured proxy routing intact.
+
 [File summary tests](fileSummaries.test.js) compare incremental statistics with a rebuild, check rollback on libSQL, and measure D1 reads and writes through Miniflare. The overview must retain global totals without reading activity outside the selected dates. Upload IP rankings must stay accurate during backfill, renames and deletions.
 
 The directory access tests cover upgrades from `2.8.3-1`, moderation, moves and deletion. Miniflare checks read budgets for rare and clustered blocked files in folder and recursive listings, plus write budgets for ordinary and blocked uploads. [Native file queries](nativeFileQuery.test.js) compare folder ordering, pagination and counts with KV before and after summary initialization.
+
+The SQL migration and Worker tests verify that each database version groups its schema changes and data tasks. System Status must report the installed version through backfill, retries and completion. Status polling must reuse the existing schema check and leave each task's checkpoint version intact.
 
 [Blocking migration tests](blockingMigrations.test.js) check that business requests pause while administrators can still sign in, check progress, and retry. [SQL migration tests](migrations.test.js) cover binding selection, concurrent workers, stale leases, quota errors, and manual retries. [KV migration tests](kvMigrations.test.js) cover cursor recovery, task ordering, write limits, and backup isolation. See the [migration guide](../database/README.md) when adding an upgrade.
 
